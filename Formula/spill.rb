@@ -20,6 +20,12 @@ class Spill < Formula
     bin.install "spill"
   end
 
+  service do
+    run [opt_bin/"spill", "serve"]
+    keep_alive successful_exit: false
+    error_log_path var/"log/spill.log"
+  end
+
   test do
     assert_equal "spill #{version}", shell_output("#{bin}/spill --version").strip
   end
