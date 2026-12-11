@@ -1,0 +1,55 @@
+name: Update spill formula
+
+on:
+  repository_dispatch:
+    types: [update-spill]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to sync (e.g. v0.8.2); defaults to latest stable release
+        required: false
+        type: string
+  schedule:
+    - cron: '37 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-spill
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update Formula/spill.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          args=()
+          if [ -n "$INPUT_TAG" ]; then
+            args+=(--tag "$INPUT_TAG")
+          elif [ -n "$DISPATCH_TAG" ]; then
+            args+=(--expected-tag "$DISPATCH_TAG")
+          fi
+          python3 .github/scripts/update-formula.py "${args[@]}"
+      - name: Validate Ruby syntax
+        run: ruby -c Formula/spill.rb
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet Formula/spill.rb; then
+            echo "Formula/spill.rb is already up to date."
+            exit 0
+          fi
+          version=$(sed -n 's/^  version "\([^"]*\)"$/\1/p' Formula/spill.rb)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Formula/spill.rb
+          git commit -m "Update spill to v${version}"
+          git push origin HEAD:main
