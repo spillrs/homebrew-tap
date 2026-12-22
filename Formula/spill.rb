@@ -1,19 +1,19 @@
 class Spill < Formula
   desc "BitTorrent client and daemon"
   homepage "https://spill.rs"
-  version "0.9.2"
+  version "0.9.3"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/spillrs/spill/releases/download/v0.9.2/spill-0.9.2-aarch64-apple-darwin.tar.gz"
-    sha256 "4d6455a8f89a4606f482b88582128cbe850902895a600cbb49fd0339c935fd8e"
+    url "https://github.com/spillrs/spill/releases/download/v0.9.3/spill-0.9.3-aarch64-apple-darwin.tar.gz"
+    sha256 "3c115f5ed5a1c63bc2d226128118ba326fdb93614088bcb18e567e300de06855"
   end
 
   on_intel do
-    url "https://github.com/spillrs/spill/releases/download/v0.9.2/spill-0.9.2-x86_64-apple-darwin.tar.gz"
-    sha256 "d147ab8c0103968e0a05dbc6321da781f3dd74e0574f46e81a3d71a2a1001188"
+    url "https://github.com/spillrs/spill/releases/download/v0.9.3/spill-0.9.3-x86_64-apple-darwin.tar.gz"
+    sha256 "1c5c19f2e0ab3e08ba9d763042a4912b7d7940996447259a6f7ba2ea650c54c6"
   end
 
   def install
